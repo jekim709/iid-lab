@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="IID Lab — Innovative Inclusive Design Lab. Inclusive Design, Experience Design, and Emotional Design.">
+<title>IID Lab — Innovative Inclusive Design</title>
+<style>
+:root{--ink:#202020;--paper:#f7f6f3;--muted:#77736f;--pink:#e7b9d9;--lav:#b9a2d7;--line:#d9d5d1;--lime:#d7ef75;--blue:#b9d9e9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}a:hover{opacity:.62}.wrap{width:min(1240px,calc(100% - 64px));margin:auto}
+nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand img{width:168px;height:auto;display:block}.navlinks{display:flex;gap:24px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.hero{min-height:690px;padding:92px 0 64px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.kicker,.eyebrow{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(58px,10vw,142px);line-height:.88;letter-spacing:-.075em;font-weight:500;margin:42px 0;max-width:1050px}
+h1 em{font-family:Georgia,serif;font-weight:400;color:#9b79b7}
+.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:40px}.hero-bottom p{max-width:470px;font-size:17px;line-height:1.55}
+.orbit{position:absolute;width:330px;height:330px;border-radius:50%;border:1px solid #c7b0d7;right:4%;top:18%;pointer-events:none}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #d9aeca;border-radius:50%;inset:28px;transform:rotate(38deg) scaleX(.55)}
+.orbit:after{inset:58px;transform:rotate(-38deg) scaleX(.65);border-color:#9ec9d8}
+section{padding:110px 0;border-top:1px solid var(--line)}.section-head{display:grid;grid-template-columns:1fr 2fr;gap:40px;margin-bottom:58px}
+.section-head h2{font-size:clamp(38px,5vw,68px);line-height:.95;letter-spacing:-.06em;font-weight:500;margin:0}
+.lead{font-size:clamp(20px,2.3vw,29px);line-height:1.35;max-width:780px;margin:0}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pillar{min-height:290px;padding:26px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between}
+.pillar:nth-child(1){background:#eee8f2}.pillar:nth-child(2){background:#e9f0f1}.pillar:nth-child(3){background:#f2e8ed}
+.num{font-size:11px;letter-spacing:.13em;color:var(--muted)}.pillar h3{font-size:30px;letter-spacing:-.05em;font-weight:500;margin:0 0 12px}.pillar p{font-size:15px;line-height:1.55;max-width:310px}
+.values{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}.values span{border:1px solid var(--ink);border-radius:100px;padding:11px 18px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.profile{display:grid;grid-template-columns:1fr 2fr;gap:50px}.profile-mark{font-family:Georgia,serif;font-size:clamp(44px,7vw,92px);line-height:.9;color:#9b79b7;letter-spacing:-.07em}
+.profile h3{font-size:30px;font-weight:500;letter-spacing:-.04em;margin:0 0 12px}.profile p{line-height:1.7;color:#4d4a47;max-width:760px}
+.cv-grid{display:grid;grid-template-columns:1fr 2fr;gap:44px;padding:28px 0;border-top:1px solid var(--line)}.cv-grid h3{font-size:21px;font-weight:500;margin:0}.cv-item{margin:0 0 26px}.cv-item:last-child{margin-bottom:0}.cv-item strong{display:block;font-size:16px;font-weight:600;line-height:1.45}.cv-item p{font-size:14px;line-height:1.6;color:#595652;margin:5px 0}.cv-item p strong{font-size:inherit;font-weight:600}.cv-item a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+.pub-type{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#8b6da4;margin:28px 0 14px}
+.alumni-entry{display:grid;grid-template-columns:1fr 2fr;gap:44px;padding:26px 0;border-top:1px solid var(--line)}
+.alumni-project strong{display:block;font-size:17px;line-height:1.45;font-weight:600}
+.alumni-project p{font-size:14px;line-height:1.7;color:#595652;margin:9px 0 0;max-width:760px}
+@media(max-width:760px){.alumni-entry{grid-template-columns:1fr;gap:14px}}
+
+.pub{padding:17px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.6}.pub .meta{display:block;color:var(--muted);font-size:13px;margin-top:5px}
+.project-note{background:#e9e4ed;padding:36px;font-size:clamp(22px,3vw,36px);line-height:1.25;letter-spacing:-.04em}
+footer{padding:55px 0 70px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;font-size:12px;color:var(--muted)}
+.people-block{padding:34px 0;border-top:1px solid var(--line)}
+.people-block h3,.projects-heading{font-size:22px;font-weight:500;letter-spacing:-.035em;margin:0 0 22px}
+.people-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
+.person{padding:15px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.5}
+.person small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:34px 0 58px}
+.project-card{padding:28px;border:1px solid var(--line);min-height:250px;display:flex;flex-direction:column;justify-content:space-between;background:#f0edf1}
+.project-card:nth-child(2n){background:#eaf0f0}
+.project-card .project-meta{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.project-card h3{font-size:clamp(24px,3vw,36px);line-height:1.05;letter-spacing:-.05em;font-weight:500;margin:26px 0 12px}
+.project-card p{font-size:14px;line-height:1.65;max-width:540px;margin:0}
+.project-card .student{font-size:12px;color:var(--muted);margin-top:20px}
+.project-card{min-height:290px}
+
+
+@media(max-width:760px){.people-list,.project-grid{grid-template-columns:1fr}.wrap{width:calc(100% - 36px)}nav{height:auto;padding:18px 0;align-items:flex-start;gap:18px;flex-direction:column}.navlinks{gap:14px;flex-wrap:wrap}.hero{min-height:620px;padding-top:70px}.orbit{width:190px;height:190px;right:-35px;top:24%}.hero-bottom,.section-head,.profile,.cv-grid{grid-template-columns:1fr;display:grid;gap:18px}.pillars{grid-template-columns:1fr}.pillar{min-height:220px}section{padding:76px 0}footer{flex-direction:column}}
+
+.people-block .profile{margin:8px 0 34px}
+.people-block .cv-grid:first-of-type{margin-top:8px}
+.people-block .cv-grid:last-child{margin-bottom:4px}
+
+
+.project-card{cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.project-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(32,32,32,.08)}
+.project-card:focus-visible{outline:2px solid #8b6da4;outline-offset:3px}
+.project-dialog{width:min(720px,calc(100% - 32px));max-height:82vh;overflow:auto;border:1px solid var(--line);padding:36px;background:var(--paper);color:var(--ink)}
+.project-dialog::backdrop{background:rgba(20,18,22,.58)}
+.project-dialog .dialog-meta{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.project-dialog h2{font-size:clamp(28px,5vw,44px);line-height:1.05;letter-spacing:-.05em;font-weight:500;margin:22px 0 16px}
+.project-dialog p{font-size:15px;line-height:1.75;color:#4d4a47}
+.project-dialog .dialog-footer{font-size:12px;color:var(--muted);margin-top:24px;padding-top:18px;border-top:1px solid var(--line);white-space:pre-line}
+.project-dialog button{margin-top:26px;border:1px solid var(--ink);background:transparent;padding:10px 18px;font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<a class="brand" href="#top"><img src="assets/iid-lab-logo.png" alt="IID Lab — Innovative Inclusive Design Lab"></a>
+<div class="navlinks"><a href="#about">About</a><a href="#people">People</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#contact">Contact</a></div>
+</nav>
+<header class="hero" id="top">
+<div class="orbit"></div>
+<div class="kicker">Innovative Inclusive Design Lab / IID</div>
+<h1>Designing for<br><em>everyone.</em></h1>
+<div class="hero-bottom">
+<div class="kicker">Empathy · Love · Innovation</div>
+<p>We explore Inclusive Design, Experience Design, and Emotional Design to create meaningful experiences that respond to the diverse needs of humanity.</p>
+</div>
+</header>
+
+<section id="about">
+<div class="section-head"><div class="eyebrow">01 / About IID</div><div><h2>Design with<br>humanity at heart.</h2><p class="lead">Design has the power to comfort, connect, and inspire. IID Lab investigates how design can make environments, products, services, and experiences more inclusive and meaningful.</p></div></div>
+<div class="pillars">
+<article class="pillar"><span class="num">01 — INCLUSIVE DESIGN</span><div><h3>Accessible for everyone</h3><p>Making environments, products, and services accessible and beneficial to everyone.</p></div></article>
+<article class="pillar"><span class="num">02 — EXPERIENCE DESIGN</span><div><h3>Meaningful interactions</h3><p>Shaping impactful interactions that engage the senses and emotions.</p></div></article>
+<article class="pillar"><span class="num">03 — EMOTIONAL DESIGN</span><div><h3>Designing connection</h3><p>Creating designs that evoke empathy, joy, and connection.</p></div></article>
+</div>
+<div class="values"><span>Empathy</span><span>Love</span><span>Innovation</span></div>
+</section>
+
+<section id="people">
+<div class="section-head"><div class="eyebrow">02 / People</div><div><h2>People<br>at IID.</h2><p class="lead">The people behind IID Lab: its principal investigator and student researchers.</p></div></div>
+<div class="people-block">
+<h3>Principal Investigator</h3>
+<div class="profile">
+<div class="profile-mark">Jieun<br>Kim</div>
+<div><h3>Jieun Kim</h3><p>Professor, Department of ICT, Design Track<br>University of Information and Management for Innovation, Tokyo, Japan</p>
+<p>Jieun Kim is a design researcher and educator working across inclusive design, experience design, emotional design, and human–technology interaction. Her research explores how design can support meaningful human experiences through sensory memory, embodied interaction, and accessible services.</p></div>
+</div>
+<div class="cv-grid"><h3>Academic Background</h3><div>
+<div class="cv-item"><strong>Burnside High School</strong><p>Christchurch, New Zealand</p></div>
+<div class="cv-item"><strong>Korea National University of Arts</strong><p>BFA, Design · Seoul, Republic of Korea</p></div>
+<div class="cv-item"><strong>Royal College of Art</strong><p>MA, Global Innovation Design · London, United Kingdom</p></div>
+<div class="cv-item"><strong>Imperial College London</strong><p>MSc, Global Innovation Design · London, United Kingdom</p></div>
+<div class="cv-item"><strong>Keio University Graduate School of Media Design</strong><p>PhD in Media Design · Tokyo, Japan</p></div>
+</div></div>
+<div class="cv-grid"><h3>Educational Experience</h3><div>
+<div class="cv-item"><strong>University of Information and Management for Innovation</strong><p>Professor (Full-time), Department of ICT, Design Track</p><p>Design Prototyping / Introduction to Design / Introduction to Interaction Design / Design for Experience / Seminar of Practice / Fundamental Project</p></div>
+<div class="cv-item"><strong>Myongji University</strong><p>Assistant Professor (Full-time), Future Convergence College, Department of Multidisciplinary Design</p><p>Design Concept / Layout Design / Typography / Color Design / Graduation Project / Design for Experience / Public Service Design / Sociocultural Design</p></div>
+<div class="cv-item"><strong>Seoul National University of Science and Technology</strong><p>Part-time Lecturer, Design Technology Convergence · Sketch &amp; Color</p></div>
+<div class="cv-item"><strong>Chosun University</strong><p>Part-time Lecturer, Department of Visual Communication Design · Advertising Design</p></div>
+</div></div>
+<div class="cv-grid"><h3>Professional Experience</h3><div>
+<div class="cv-item"><strong>E-Land Group</strong><p>Fashion Visual Merchandising Design</p><p>Brand window display design for Roam and Montini.</p></div>
+<div class="cv-item"><strong>HS Ad (LG Group)</strong><p>Global Department, Brand Experience Design Team · Account Executive / Art Director</p><p>LG Brand Shop identity guideline design; shop graphics, identity design, and execution management for ten LG Brand Shops in Sri Lanka; space and rack design for the EISA Award; LG DIOS seasonal point-of-purchase and catalogue design; and design of the DIOS refrigerator area at the LG booth for CES.</p></div>
+</div></div>
+<div class="cv-grid"><h3>Research Achievements</h3><div>
+<div class="cv-item"><strong>Thesis</strong><p>– A Study of the Change of Perception and Attitude to Death and Well-dying, with a Contribution from Participatory Design · <strong>MA Thesis, Royal College of Art</strong></p><p>– Creative Services Using Gas Chromatography in Relation to Olfactory Experience, Remembrance and Memory · <strong>MSc Thesis, Imperial College London</strong></p><p>– Be.side: Maintaining Continuing Bonds in Bereavement through the Multi-Modal Design · <strong>PhD Thesis, Keio University</strong></p></div>
+<div class="cv-item"><strong>Conference Papers</strong><p>– CH Lee, D Lockton, and Jieun Kim. “Exploring Cognitive Playfulness Through Zero Interactions.” <em>DIS 2018</em>.</p><p>– Jieun Kim. “Exploring a Service in Relation to Scent and Memories for Preparing End of Life.” <em>CHI 2020 Workshop: HCI at End of Life &amp; Beyond</em>.</p><p>– Jieun Kim, M Shibasaki, Y Kamiyama, T Saito, and K Minamizawa. “Exploring a New Way of Relationship between the Bereaved and the Deceased by Haptic Experience through Heartbeat.” <em>AsiaHaptics 2022</em>.</p><p>– Jieun Kim, D Uriu, G Barbareschi, Y Kamiyama, and K Minamizawa. “Maintaining Continuing Bonds in Bereavement: A Participatory Design Process of Be.side.” <em>CHI 2024</em>. <a href="https://doi.org/10.1145/3613904.3642386" target="_blank" rel="noopener">DOI</a></p></div>
+<div class="cv-item"><strong>Academic Journals</strong><p>– Jieun Kim and JS Roe. “A Study on Convergence Cases in Healthcare Mobility Design: Focusing on Emergency Medical Transportation.” <em>Journal of the Korean Society of Science &amp; Art Convergence, 2021</em>.</p><p>– Jieun Kim. “A Study on Sensory Memory and Intangible Mourning Experiences in Korean Bereavement Culture: Focusing on Continuing Bonds Beyond Personal Belongings.” <em>Basic Formative Studies, 2026</em>.</p></div>
+</div></div>
+<div class="cv-grid"><h3>Exhibitions</h3><div>
+<div class="cv-item"><strong>Chomoro2026</strong><p>2026.11.07–08 · Tokyo Portcity Takeshiba, Japan</p></div>
+<div class="cv-item"><strong>Chomoro2025</strong><p>2025.11.02–03 · Tokyo Portcity Takeshiba, Japan</p></div>
+<div class="cv-item"><strong>AsiaHaptic 2022 Demo Exhibition</strong><p>2022.11.12 · Tokyo University, Japan</p></div>
+<div class="cv-item"><strong>Global Grad Show 2019</strong><p>2019.11.10–16 · Dubai, UAE</p></div>
+<div class="cv-item"><strong>London Design Fair 2018</strong><p>2018.09.20–23 · Shoreditch Town Hall, UK</p></div>
+<div class="cv-item"><strong>Show 2018</strong><p>2018.07.03–06 · Imperial College London, UK</p><p>2018.06.21–07.01 · Royal College of Art, Henry Moore Gallery, UK</p></div>
+</div></div>
+<div class="cv-grid"><h3>Awards</h3><div>
+<div class="cv-item"><strong>Education Award, Myongji University</strong><p>2022.02.09</p></div>
+<div class="cv-item"><strong>ACM DIS 2018 Best Provocation Award (only top 2% received)</strong><p>2018.06.09</p></div>
+<div class="cv-item"><strong>LOTTE Environmental Design Award (Third awarded)</strong><p>2006.02.17</p></div>
+<div class="cv-item"><strong>Top Honor in Design, Burnside High School, Christchurch, New Zealand</strong><p>2003.12.30</p></div>
+</div></div>
+<div class="cv-grid"><h3>Industry–Academia Collaboration</h3><div>
+<div class="cv-item"><strong>Hyundai Motor / Genesis Future Design Team</strong><p>UX advisory and special lecture for Kookmin University industry–academia project · 2025, Spring semester</p></div>
+<div class="cv-item"><strong>Intergram Rebranding</strong><p>Industry–academia collaboration project; industry evaluation and award for outstanding work · 2022, Fall semester</p></div>
+<div class="cv-item"><strong>HS Ad CX Design Project</strong><p>Project operation, industry presentation by outstanding students, and internship connection · 2022, Spring semester</p></div>
+</div></div>
+
+
+
+
+
+</div>
+<div class="people-block"><h3>Student Researchers</h3><div class="people-list">
+<div class="person">Shumpei Kurose</div>
+<div class="person">Kizuna Nakao</div>
+<div class="person">Lucas Zaw Tun Min</div>
+<div class="person">Sakino Omizu</div>
+<div class="person">Yuta Saito</div>
+<div class="person">Huaicun Li</div>
+<div class="person">Kenshi Matsuura</div>
+</div><h3 class="people-subheading">Alumni</h3><div class="people-list">
+<div class="person">Seungyun Lee</div>
+<div class="person">Koki Ono</div>
+</div></div>
+</section>
+
+<section id="research">
+<div class="section-head"><div class="eyebrow">03 / Research</div><div><h2>Research through<br>design.</h2><p class="lead">IID Lab brings together human-centered inquiry, experimentation, and interdisciplinary collaboration to explore inclusive and emotionally meaningful experiences.</p></div></div>
+<h3 class="projects-heading">Ongoing Research</h3>
+<div class="project-grid">
+<article class="project-card" tabindex="0" role="button" aria-haspopup="dialog"><div><div class="project-meta">Sensory Memory · Embodied Interaction · Continuing Bonds</div><h3>Presence through Absence</h3><p>Experiencing Presence through Absence: Exploring Continuing Bonds through Sensory Memory and Embodied Interaction investigates how relationships can remain emotionally present after loss, separation, or other forms of absence. The research explores how sensory experiences—including scent, sound, touch, temperature, light, and space—can evoke memories and emotions, and how embodied interaction can support continuing relationships without attempting to reproduce the absent person.</p></div><div class="student">Ongoing research · Presented at ICES 2026, Yonsei University</div></article>
+<article class="project-card" tabindex="0" role="button" aria-haspopup="dialog"><div><div class="project-meta">Inclusive Mobility · Healthcare Design · Public Services</div><h3>Inclusive Mobility Design</h3><p>This ongoing research examines mobility challenges experienced by older adults and people living in outlying and underserved areas. It builds on earlier work in healthcare mobility design, including emergency medical transportation, and explores how public services and mobility systems can become more accessible and inclusive.</p></div><div class="student">Ongoing research · Research led by Jieun Kim</div></article>
+<article class="project-card" tabindex="0" role="button" aria-haspopup="dialog"><div><div class="project-meta">Inclusive Public Service Design · Administrative UX · Japan</div><h3>Inclusive Public Service Design for Preventing Unauthorised Divorce</h3><p>This research explores how the administrative user experience of Japan’s Divorce Non-Acceptance Request can be redesigned through inclusive public service design, with a focus on preventing unauthorised divorce notifications.</p></div><div class="student">Ongoing research · Workshop at Chomoro 2026</div></article>
+</div>
+<h3 class="projects-heading">Selected Projects · Principal Investigator</h3>
+<div class="project-grid">
+<article class="project-card" tabindex="0" role="button" aria-haspopup="dialog"><div><div class="project-meta">End-of-Life · Participatory Design · Life Reflection</div><h3>The Last 5 Days</h3><p>Explored what matters to people when thinking about the end of life. Forty participants were invited to imagine having only five days left to live and reflect on how they would spend that time. Using a five-day schedule divided into mornings and afternoons, the study invited participants to consider their priorities and what truly matters in life.</p></div><div class="student">Research by Jieun Kim · Royal College of Art, 2017</div></article>
+<article class="project-card" tabindex="0" role="button" aria-haspopup="dialog"><div><div class="project-meta">Olfactory Experience · Memory · Remembrance</div><h3>My Legacy</h3><p>An exploration of how scent can be used to preserve and evoke meaningful memories. The project captured odour molecules associated with personal moments and used gas chromatography analysis to inform the recreation of those scents.</p></div><div class="student">Research led by Jieun Kim<br>CHI 2020 Workshop: HCI at End of Life &amp; Beyond<br>Solo booth exhibition at London Design Fair 2018 during London Design Festival<br>Invited exhibition at Global Grad Show 2019 during Dubai Design Week</div></article>
+<article class="project-card" tabindex="0" role="button" aria-haspopup="dialog"><div><div class="project-meta">Sensory Experience · Memory · Bereavement</div><h3>Be.side</h3><p>A personalised multi-sensory artefact combining scents and sounds inspired by childhood memories of deceased loved ones with light and heartbeat-based haptic stimulation. Developed through participatory design, it explored how sensory experiences can evoke memories and support continuing bonds.</p></div><div class="student">Research led by Jieun Kim<br>Full paper accepted at CHI 2024<br>Initial prototype demo exhibition at Haptic Asia 2022</div></article>
+<article class="project-card" tabindex="0" role="button" aria-haspopup="dialog"><div><div class="project-meta">Human–Technology Interaction · Cognitive Playfulness</div><h3>Zero Interactions</h3><p>Explored cognitive playfulness through the concept of Zero Interactions, questioning familiar expectations of how people engage with technology and investigating alternative possibilities for playful interaction.</p></div><div class="student">Research by Jieun Kim and collaborators · DIS 2018</div></article>
+</div>
+<h3 class="projects-heading">Alumni Projects</h3>
+<div class="project-grid">
+<article class="project-card" tabindex="0" role="button" aria-haspopup="dialog"><div><div class="project-meta">AI-Assisted Service Design · Emotional Well-being</div><h3>Mapore: An AI-Assisted Service for Everyday Motivation and Well-being</h3><p>A service designed to support people experiencing low motivation through daily encouragement, small activity-based missions, and emotional check-ins. By analysing users’ emotional records, the service provides personalised suggestions, ranging from everyday activities such as walking to external support resources and well-being programmes.</p></div><div class="student">Seungyun Lee · 2027 Graduate</div></article>
+<article class="project-card" tabindex="0" role="button" aria-haspopup="dialog"><div><div class="project-meta">Game Design · Children · Self-esteem</div><h3>PokaPoka: A Praise-Based Game to Foster Self-Esteem in Japanese Children</h3><p>Inspired by research into how children may receive more correction than praise in their everyday upbringing, PokaPoka explores how positive reinforcement through play can help nurture self-esteem. Children complete game missions and receive encouraging feedback; each compliment is marked with a stamp in a personal praise notebook, creating a tangible record of recognition, strengths, and achievements.</p></div><div class="student">Koki Ono · 2026 Graduate</div></article>
+</div>
+</section>
+
+<section id="publications">
+<div class="section-head"><div class="eyebrow">04 / Publications</div><div><h2>Selected research<br>&amp; outputs.</h2><p class="lead">Conference papers and academic journal publications.</p></div></div>
+<div class="pub-type">Conference Papers</div>
+<div class="pub">– CH Lee*, D Lockton, Jieun Kim. Exploring Cognitive Playfulness Through Zero Interactions.<span class="meta">DIS 2018 · <a href="https://doi.org/10.1145/3197391.3205413" target="_blank" rel="noopener">Read paper / DOI</a></span></div>
+<div class="pub">– Jieun Kim. Exploring a Service in Relation to Scent and Memories for Preparing End of Life.<span class="meta">CHI 2020 Workshop: HCI at End of Life &amp; Beyond · ISBN 978-1-86135-524-9</span></div>
+<div class="pub">– Jieun Kim*, M Shibasaki, Y Kamiyama, T Saito, K Minamizawa. Exploring a New Way of Relationship between the Bereaved and the Deceased by Haptic Experience through Heartbeat.<span class="meta">AsiaHaptics 2022</span></div>
+<div class="pub">– Jieun Kim*, D Uriu, G Barbareschi, Y Kamiyama, K Minamizawa. Maintaining Continuing Bonds in Bereavement: A Participatory Design Process of Be.side.<span class="meta">CHI 2024 · Scopus Indexed, EID: 2-s2.0-85194843482 · ISBN 979-8-4007-0330-0/24/05 · <a href="https://doi.org/10.1145/3613904.3642386" target="_blank" rel="noopener">Read paper / DOI</a></span></div>
+<div class="pub-type">Academic Journals</div>
+<div class="pub">– Jieun Kim and JS Roe. A Study on Convergence Cases in Healthcare Mobility Design: Focusing on Emergency Medical Transportation.<span class="meta">Journal of the Korean Society of Science &amp; Art Convergence · 2021 · Vol. 39, No. 1 · KCI Indexed · <a href="http://www.riss.kr/link?id=A107261779" target="_blank" rel="noopener">Read article</a></span></div>
+<div class="pub">– Jieun Kim. A Study on Sensory Memory and Intangible Mourning Experiences in Korean Bereavement Culture: Focusing on Continuing Bonds Beyond Personal Belongings.<span class="meta">Basic Formative Studies · 2026 · Vol. 27, No. 5 · KCI Indexed · <a href="https://doi.org/10.47294" target="_blank" rel="noopener">Read article</a></span></div>
+</section>
+<section id="contact">
+<div class="section-head"><div class="eyebrow">05 / Contact</div><div><h2>Make room for<br><em>everyone.</em></h2><p class="lead">IID Lab — Innovative Inclusive Design Lab</p><p>University of Information and Management for Innovation<br>Tokyo, Japan</p></div></div>
+</section>
+<footer><span>© IID Lab — Innovative Inclusive Design</span><span>Empathy · Love · Innovation</span></footer>
+</div>
+
+<dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+  <div class="dialog-meta" id="project-dialog-meta"></div>
+  <h2 id="project-dialog-title"></h2>
+  <p id="project-dialog-description"></p>
+  <div class="dialog-footer" id="project-dialog-footer"></div>
+  <button type="button" id="project-dialog-close">Close</button>
+</dialog>
+<script>
+(function(){
+  const dialog = document.getElementById('project-dialog');
+  const meta = document.getElementById('project-dialog-meta');
+  const title = document.getElementById('project-dialog-title');
+  const description = document.getElementById('project-dialog-description');
+  const footer = document.getElementById('project-dialog-footer');
+  const close = document.getElementById('project-dialog-close');
+  let lastTrigger = null;
+  function openCard(card){
+    const heading = card.querySelector('h3');
+    const category = card.querySelector('.project-meta');
+    const body = card.querySelector('p');
+    const attribution = card.querySelector('.student');
+    if(!heading || !body) return;
+    lastTrigger = card;
+    meta.textContent = category ? category.textContent : '';
+    title.textContent = heading.textContent;
+    description.textContent = body.textContent;
+    footer.textContent = attribution ? attribution.textContent : '';
+    dialog.showModal();
+  }
+  document.querySelectorAll('.project-card').forEach(card => {
+    card.addEventListener('click', event => {
+      if(event.target.closest('a,button')) return;
+      openCard(card);
+    });
+    card.addEventListener('keydown', event => {
+      if(event.key === 'Enter' || event.key === ' '){
+        event.preventDefault();
+        openCard(card);
+      }
+    });
+  });
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if(event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => { if(lastTrigger) lastTrigger.focus(); });
+})();
+</script>
+</body>
+</html>
