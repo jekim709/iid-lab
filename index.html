@@ -415,5 +415,20 @@ footer{padding:55px 0 70px;border-top:1px solid var(--line);display:flex;justify
   dialog.addEventListener('close', () => { if(lastTrigger) lastTrigger.focus(); });
 })();
 </script>
+  
+document.querySelectorAll('.people-tab').forEach(button => {
+  button.addEventListener('click', () => {
+    const target = button.dataset.tab;
+
+    document.querySelectorAll('.people-tab').forEach(tab => {
+      tab.classList.toggle('active', tab === button);
+    });
+
+    document.querySelectorAll('.people-panel').forEach(panel => {
+      panel.classList.toggle('active', panel.id === target);
+    });
+  });
+});
+
 </body>
 </html>
