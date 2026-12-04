@@ -72,95 +72,24 @@ footer{padding:55px 0 70px;border-top:1px solid var(--line);display:flex;justify
 .project-dialog .dialog-footer{font-size:12px;color:var(--muted);margin-top:24px;padding-top:18px;border-top:1px solid var(--line);white-space:pre-line}
 .project-dialog button{margin-top:26px;border:1px solid var(--ink);background:transparent;padding:10px 18px;font:inherit;cursor:pointer}
 
-.people-tabs {
-  display: flex;
-  gap: 12px;
-  margin: 35px 0;
-  flex-wrap: wrap;
-}
-
-.people-tab {
-  padding: 13px 22px;
-  background: transparent;
-  border: 1px solid var(--line);
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 14px;
-  cursor: pointer;
-  transition: 0.25s;
-}
-
-.people-tab:hover,
-.people-tab.active {
-  background: var(--ink);
-  color: white;
-}
-
-.people-panel {
-  display: none;
-}
-
-.people-panel.active {
-  display: block;
-}
-
-.profile-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-}
-
-.profile-card {
-  min-width: 0;
-}
-
-.profile-photo {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  background: #eeece8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #999;
-  font-size: 12px;
-  margin-bottom: 15px;
-  overflow: hidden;
-}
-
-.profile-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.profile-card h3 {
-  font-size: 17px;
-  font-weight: 500;
-  margin: 0 0 6px;
-}
-
-.profile-card p {
-  font-size: 13px;
-  color: #888;
-}
-
-.people-heading {
-  font-size: 19px;
-  margin: 35px 0 22px;
-}
-
-.alumni-heading {
-  margin-top: 65px;
-  padding-top: 30px;
-  border-top: 1px solid var(--line);
-}
-
-@media (max-width: 760px) {
-  .profile-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-  }
-}
+/* App-like navigation: one content view at a time */
+html{scroll-behavior:auto}
+.page{display:none;min-height:calc(100vh - 82px)}
+.page.active{display:block;animation:pageIn .22s ease}
+@keyframes pageIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.navlinks{align-items:center;gap:clamp(10px,1.7vw,24px)}
+.nav-button{border:0;background:transparent;padding:10px 0;color:var(--ink);font:inherit;font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;position:relative}
+.nav-button:after{content:"";position:absolute;left:0;right:100%;bottom:3px;height:1px;background:#9b79b7;transition:right .2s}
+.nav-button:hover:after,.nav-button.active:after{right:0}
+.nav-button.active{color:#8b6da4}
+.people-switch{display:flex;gap:10px;margin:0 0 32px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.people-tab{border:1px solid var(--line);border-radius:999px;background:transparent;padding:12px 20px;font:inherit;font-size:12px;letter-spacing:.04em;cursor:pointer}
+.people-tab.active{background:#e9e1ed;border-color:#b9a2c7;color:#59416b}
+.people-panel{display:none}.people-panel.active{display:block;animation:pageIn .2s ease}
+.profile-photo-wrap{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.profile-photo{width:min(100%,340px);aspect-ratio:2/3;object-fit:cover;object-position:center 28%;display:block}
+.profile-mark{font-size:clamp(36px,5vw,64px)}
+@media(max-width:760px){.page{min-height:calc(100vh - 130px)}.navlinks{gap:8px 16px}.nav-button{font-size:10px}.people-switch{flex-wrap:wrap}.profile-photo{width:min(100%,280px)}}
 
 </style>
 </head>
@@ -168,9 +97,16 @@ footer{padding:55px 0 70px;border-top:1px solid var(--line);display:flex;justify
 <div class="wrap">
 <nav>
 <a class="brand" href="#top"><img src="assets/iid-lab-logo.png" alt="IID Lab — Innovative Inclusive Design Lab"></a>
-<div class="navlinks"><a href="#about">About</a><a href="#people">People</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#contact">Contact</a></div>
+<div class="navlinks" aria-label="Main navigation">
+<button type="button" data-page="home" class="nav-button active">Home</button>
+<button type="button" data-page="about" class="nav-button">About</button>
+<button type="button" data-page="people" class="nav-button">People</button>
+<button type="button" data-page="research" class="nav-button">Research</button>
+<button type="button" data-page="publications" class="nav-button">Publications</button>
+<button type="button" data-page="contact" class="nav-button">Contact</button>
+</div>
 </nav>
-<header class="hero" id="top">
+<main class="page active" id="page-home" data-page-panel="home"><header class="hero" id="top">
 <div class="orbit"></div>
 <div class="kicker">Innovative Inclusive Design Lab / IID</div>
 <h1>Designing for<br><em>everyone.</em></h1>
@@ -178,9 +114,9 @@ footer{padding:55px 0 70px;border-top:1px solid var(--line);display:flex;justify
 <div class="kicker">Empathy · Love · Innovation</div>
 <p>We explore Inclusive Design, Experience Design, and Emotional Design to create meaningful experiences that respond to the diverse needs of humanity.</p>
 </div>
-</header>
+</header></main>
 
-<section id="about">
+<main class="page" id="page-about" data-page-panel="about"><section id="about">
 <div class="section-head"><div class="eyebrow">01 / About IID</div><div><h2>Design with<br>humanity at heart.</h2><p class="lead">Design has the power to comfort, connect, and inspire. IID Lab investigates how design can make environments, products, services, and experiences more inclusive and meaningful.</p></div></div>
 <div class="pillars">
 <article class="pillar"><span class="num">01 — INCLUSIVE DESIGN</span><div><h3>Accessible for everyone</h3><p>Making environments, products, and services accessible and beneficial to everyone.</p></div></article>
@@ -188,14 +124,19 @@ footer{padding:55px 0 70px;border-top:1px solid var(--line);display:flex;justify
 <article class="pillar"><span class="num">03 — EMOTIONAL DESIGN</span><div><h3>Designing connection</h3><p>Creating designs that evoke empathy, joy, and connection.</p></div></article>
 </div>
 <div class="values"><span>Empathy</span><span>Love</span><span>Innovation</span></div>
-</section>
+</section></main>
 
-<section id="people">
+<main class="page" id="page-people" data-page-panel="people"><section id="people">
 <div class="section-head"><div class="eyebrow">02 / People</div><div><h2>People<br>at IID.</h2><p class="lead">The people behind IID Lab: its principal investigator and student researchers.</p></div></div>
+<div class="people-switch" role="tablist" aria-label="People categories">
+<button type="button" class="people-tab active" data-people-tab="pi" role="tab" aria-selected="true">Principal Investigator</button>
+<button type="button" class="people-tab" data-people-tab="students" role="tab" aria-selected="false">Student Researchers</button>
+</div>
+<div class="people-panel active" data-people-panel="pi">
 <div class="people-block">
 <h3>Principal Investigator</h3>
 <div class="profile">
-<div class="profile-mark">Jieun<br>Kim</div>
+<div class="profile-photo-wrap"><img class="profile-photo" src="images/jieun-kim.png" alt="Portrait of Jieun Kim"><div class="profile-mark">Jieun<br>Kim</div></div>
 <div><h3>Jieun Kim</h3><p>Professor, Department of ICT, Design Track<br>University of Information and Management for Innovation, Tokyo, Japan</p>
 <p>Jieun Kim is a design researcher and educator working across inclusive design, experience design, emotional design, and human–technology interaction. Her research explores how design can support meaningful human experiences through sensory memory, embodied interaction, and accessible services.</p></div>
 </div>
@@ -246,89 +187,24 @@ footer{padding:55px 0 70px;border-top:1px solid var(--line);display:flex;justify
 
 
 </div>
-
-<div class="people-tabs">
-  <button class="people-tab active" data-tab="pi">
-    Principal Investigator
-  </button>
-  <button class="people-tab" data-tab="students">
-    Student Researchers
-  </button>
 </div>
-
-<div class="people-panel active" id="pi">
-  <div class="profile-grid">
-    <article class="profile-card">
-      <div class="profile-photo">
-        <span>Photo coming soon</span>
-      </div>
-      <h3>Jieun Kim</h3>
-      <p>Principal Investigator</p>
-    </article>
-  </div>
+<div class="people-panel" data-people-panel="students">
+<div class="people-block"><h3>Student Researchers</h3><div class="people-list">
+<div class="person">Shumpei Kurose</div>
+<div class="person">Kizuna Nakao</div>
+<div class="person">Lucas Zaw Tun Min</div>
+<div class="person">Sakino Omizu</div>
+<div class="person">Yuta Saito</div>
+<div class="person">Huaicun Li</div>
+<div class="person">Kenshi Matsuura</div>
+</div><h3 class="people-subheading">Alumni</h3><div class="people-list">
+<div class="person">Seungyun Lee</div>
+<div class="person">Koki Ono</div>
+</div></div>
 </div>
+</section></main>
 
-<div class="people-panel" id="students">
-  <h3 class="people-heading">Current Researchers</h3>
-  <div class="profile-grid">
-
-    <article class="profile-card">
-      <div class="profile-photo"><span>Photo</span></div>
-      <h3>Shumpei Kurose</h3>
-    </article>
-
-    <article class="profile-card">
-      <div class="profile-photo"><span>Photo</span></div>
-      <h3>Kizuna Nakao</h3>
-    </article>
-
-    <article class="profile-card">
-      <div class="profile-photo"><span>Photo</span></div>
-      <h3>Lucas Zaw Tun Min</h3>
-    </article>
-
-    <article class="profile-card">
-      <div class="profile-photo"><span>Photo</span></div>
-      <h3>Sakino Omizu</h3>
-    </article>
-
-    <article class="profile-card">
-      <div class="profile-photo"><span>Photo</span></div>
-      <h3>Yuta Saito</h3>
-    </article>
-
-    <article class="profile-card">
-      <div class="profile-photo"><span>Photo</span></div>
-      <h3>Huaicun Li</h3>
-    </article>
-
-    <article class="profile-card">
-      <div class="profile-photo"><span>Photo</span></div>
-      <h3>Kenshi Matsuura</h3>
-    </article>
-
-  </div>
-
-  <h3 class="people-heading alumni-heading">Alumni</h3>
-  <div class="profile-grid">
-
-    <article class="profile-card">
-      <div class="profile-photo"><span>Photo</span></div>
-      <h3>Seungyun Lee</h3>
-    </article>
-
-    <article class="profile-card">
-      <div class="profile-photo"><span>Photo</span></div>
-      <h3>Koki Ono</h3>
-    </article>
-
-  </div>
-</div>
-</section>
-
-</section>
-
-<section id="research">
+<main class="page" id="page-research" data-page-panel="research"><section id="research">
 <div class="section-head"><div class="eyebrow">03 / Research</div><div><h2>Research through<br>design.</h2><p class="lead">IID Lab brings together human-centered inquiry, experimentation, and interdisciplinary collaboration to explore inclusive and emotionally meaningful experiences.</p></div></div>
 <h3 class="projects-heading">Ongoing Research</h3>
 <div class="project-grid">
@@ -348,9 +224,9 @@ footer{padding:55px 0 70px;border-top:1px solid var(--line);display:flex;justify
 <article class="project-card" tabindex="0" role="button" aria-haspopup="dialog"><div><div class="project-meta">AI-Assisted Service Design · Emotional Well-being</div><h3>Mapore: An AI-Assisted Service for Everyday Motivation and Well-being</h3><p>A service designed to support people experiencing low motivation through daily encouragement, small activity-based missions, and emotional check-ins. By analysing users’ emotional records, the service provides personalised suggestions, ranging from everyday activities such as walking to external support resources and well-being programmes.</p></div><div class="student">Seungyun Lee · 2027 Graduate</div></article>
 <article class="project-card" tabindex="0" role="button" aria-haspopup="dialog"><div><div class="project-meta">Game Design · Children · Self-esteem</div><h3>PokaPoka: A Praise-Based Game to Foster Self-Esteem in Japanese Children</h3><p>Inspired by research into how children may receive more correction than praise in their everyday upbringing, PokaPoka explores how positive reinforcement through play can help nurture self-esteem. Children complete game missions and receive encouraging feedback; each compliment is marked with a stamp in a personal praise notebook, creating a tangible record of recognition, strengths, and achievements.</p></div><div class="student">Koki Ono · 2026 Graduate</div></article>
 </div>
-</section>
+</section></main>
 
-<section id="publications">
+<main class="page" id="page-publications" data-page-panel="publications"><section id="publications">
 <div class="section-head"><div class="eyebrow">04 / Publications</div><div><h2>Selected research<br>&amp; outputs.</h2><p class="lead">Conference papers and academic journal publications.</p></div></div>
 <div class="pub-type">Conference Papers</div>
 <div class="pub">– CH Lee*, D Lockton, Jieun Kim. Exploring Cognitive Playfulness Through Zero Interactions.<span class="meta">DIS 2018 · <a href="https://doi.org/10.1145/3197391.3205413" target="_blank" rel="noopener">Read paper / DOI</a></span></div>
@@ -360,10 +236,10 @@ footer{padding:55px 0 70px;border-top:1px solid var(--line);display:flex;justify
 <div class="pub-type">Academic Journals</div>
 <div class="pub">– Jieun Kim and JS Roe. A Study on Convergence Cases in Healthcare Mobility Design: Focusing on Emergency Medical Transportation.<span class="meta">Journal of the Korean Society of Science &amp; Art Convergence · 2021 · Vol. 39, No. 1 · KCI Indexed · <a href="http://www.riss.kr/link?id=A107261779" target="_blank" rel="noopener">Read article</a></span></div>
 <div class="pub">– Jieun Kim. A Study on Sensory Memory and Intangible Mourning Experiences in Korean Bereavement Culture: Focusing on Continuing Bonds Beyond Personal Belongings.<span class="meta">Basic Formative Studies · 2026 · Vol. 27, No. 5 · KCI Indexed · <a href="https://doi.org/10.47294" target="_blank" rel="noopener">Read article</a></span></div>
-</section>
-<section id="contact">
+</section></main>
+<main class="page" id="page-contact" data-page-panel="contact"><section id="contact">
 <div class="section-head"><div class="eyebrow">05 / Contact</div><div><h2>Make room for<br><em>everyone.</em></h2><p class="lead">IID Lab — Innovative Inclusive Design Lab</p><p>University of Information and Management for Innovation<br>Tokyo, Japan</p></div></div>
-</section>
+</section></main>
 <footer><span>© IID Lab — Innovative Inclusive Design</span><span>Empathy · Love · Innovation</span></footer>
 </div>
 
@@ -375,6 +251,26 @@ footer{padding:55px 0 70px;border-top:1px solid var(--line);display:flex;justify
   <button type="button" id="project-dialog-close">Close</button>
 </dialog>
 <script>
+
+(function(){
+  const navButtons=[...document.querySelectorAll('.nav-button')];
+  const pages=[...document.querySelectorAll('[data-page-panel]')];
+  function showPage(name){
+    pages.forEach(p=>p.classList.toggle('active',p.dataset.pagePanel===name));
+    navButtons.forEach(b=>{const active=b.dataset.page===name;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false');});
+    window.scrollTo({top:0,behavior:'auto'});
+    if(name==='people') showPeople('pi');
+  }
+  navButtons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+  const peopleButtons=[...document.querySelectorAll('[data-people-tab]')];
+  const peoplePanels=[...document.querySelectorAll('[data-people-panel]')];
+  function showPeople(name){
+    peopleButtons.forEach(b=>{const active=b.dataset.peopleTab===name;b.classList.toggle('active',active);b.setAttribute('aria-selected',active?'true':'false');});
+    peoplePanels.forEach(p=>p.classList.toggle('active',p.dataset.peoplePanel===name));
+  }
+  peopleButtons.forEach(b=>b.addEventListener('click',()=>showPeople(b.dataset.peopleTab)));
+})();
+
 (function(){
   const dialog = document.getElementById('project-dialog');
   const meta = document.getElementById('project-dialog-meta');
@@ -415,20 +311,5 @@ footer{padding:55px 0 70px;border-top:1px solid var(--line);display:flex;justify
   dialog.addEventListener('close', () => { if(lastTrigger) lastTrigger.focus(); });
 })();
 </script>
-  
-document.querySelectorAll('.people-tab').forEach(button => {
-  button.addEventListener('click', () => {
-    const target = button.dataset.tab;
-
-    document.querySelectorAll('.people-tab').forEach(tab => {
-      tab.classList.toggle('active', tab === button);
-    });
-
-    document.querySelectorAll('.people-panel').forEach(panel => {
-      panel.classList.toggle('active', panel.id === target);
-    });
-  });
-});
-
 </body>
 </html>
