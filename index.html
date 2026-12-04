@@ -155,24 +155,86 @@ footer{padding:55px 0 70px;border-top:1px solid var(--line);display:flex;justify
 
 
 </div>
-  <div class="people-block">
-<h3>Principal Investigator</h3>
-<div class="people-list">
-<div class="person">Jieun Kim</div>
+
+<div class="people-tabs">
+  <button class="people-tab active" data-tab="pi">
+    Principal Investigator
+  </button>
+  <button class="people-tab" data-tab="students">
+    Student Researchers
+  </button>
 </div>
+
+<div class="people-panel active" id="pi">
+  <div class="profile-grid">
+    <article class="profile-card">
+      <div class="profile-photo">
+        <span>Photo coming soon</span>
+      </div>
+      <h3>Jieun Kim</h3>
+      <p>Principal Investigator</p>
+    </article>
+  </div>
 </div>
-<div class="people-block"><h3>Student Researchers</h3><div class="people-list">
-<div class="person">Shumpei Kurose</div>
-<div class="person">Kizuna Nakao</div>
-<div class="person">Lucas Zaw Tun Min</div>
-<div class="person">Sakino Omizu</div>
-<div class="person">Yuta Saito</div>
-<div class="person">Huaicun Li</div>
-<div class="person">Kenshi Matsuura</div>
-</div><h3 class="people-subheading">Alumni</h3><div class="people-list">
-<div class="person">Seungyun Lee</div>
-<div class="person">Koki Ono</div>
-</div></div>
+
+<div class="people-panel" id="students">
+  <h3 class="people-heading">Current Researchers</h3>
+  <div class="profile-grid">
+
+    <article class="profile-card">
+      <div class="profile-photo"><span>Photo</span></div>
+      <h3>Shumpei Kurose</h3>
+    </article>
+
+    <article class="profile-card">
+      <div class="profile-photo"><span>Photo</span></div>
+      <h3>Kizuna Nakao</h3>
+    </article>
+
+    <article class="profile-card">
+      <div class="profile-photo"><span>Photo</span></div>
+      <h3>Lucas Zaw Tun Min</h3>
+    </article>
+
+    <article class="profile-card">
+      <div class="profile-photo"><span>Photo</span></div>
+      <h3>Sakino Omizu</h3>
+    </article>
+
+    <article class="profile-card">
+      <div class="profile-photo"><span>Photo</span></div>
+      <h3>Yuta Saito</h3>
+    </article>
+
+    <article class="profile-card">
+      <div class="profile-photo"><span>Photo</span></div>
+      <h3>Huaicun Li</h3>
+    </article>
+
+    <article class="profile-card">
+      <div class="profile-photo"><span>Photo</span></div>
+      <h3>Kenshi Matsuura</h3>
+    </article>
+
+  </div>
+
+  <h3 class="people-heading alumni-heading">Alumni</h3>
+  <div class="profile-grid">
+
+    <article class="profile-card">
+      <div class="profile-photo"><span>Photo</span></div>
+      <h3>Seungyun Lee</h3>
+    </article>
+
+    <article class="profile-card">
+      <div class="profile-photo"><span>Photo</span></div>
+      <h3>Koki Ono</h3>
+    </article>
+
+  </div>
+</div>
+</section>
+
 </section>
 
 <section id="research">
