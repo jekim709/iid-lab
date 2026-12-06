@@ -39,12 +39,12 @@ section{padding:110px 0;border-top:1px solid var(--line)}.section-head{display:g
 
 .alumni-people-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 34px}
 .alumni-person{display:flex;align-items:center;gap:16px;padding:18px 0;border-top:1px solid var(--line);min-width:0}
-.alumni-photo-placeholder{width:88px;height:88px;flex:0 0 88px;border:1px dashed #b9a2c7;background:#eee8f2;color:#8b6da4;display:flex;align-items:center;justify-content:center;font-size:9px;letter-spacing:.14em}
+.alumni-photo-placeholder{width:140px;height:140px;flex:0 0 140px;border:1px dashed #b9a2c7;background:#eee8f2;color:#8b6da4;display:flex;align-items:center;justify-content:center;font-size:9px;letter-spacing:.14em}
 .alumni-person-info{min-width:0}
 .alumni-person-info strong{display:block;font-size:16px;font-weight:600;line-height:1.4}
 .alumni-person-info small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
 .alumni-person-info p{font-size:12px;line-height:1.5;color:#595652;margin:8px 0 0}
-@media(max-width:760px){.alumni-people-list{grid-template-columns:1fr}.alumni-photo-placeholder{width:76px;height:76px;flex-basis:76px}}
+@media(max-width:760px){.alumni-people-list{grid-template-columns:1fr}.alumni-photo-placeholder{width:112px;height:112px;flex-basis:112px}}
 
 .pub{padding:17px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.6}.pub .meta{display:block;color:var(--muted);font-size:13px;margin-top:5px}
 .project-note{background:#e9e4ed;padding:36px;font-size:clamp(22px,3vw,36px);line-height:1.25;letter-spacing:-.04em}
@@ -97,10 +97,12 @@ html{scroll-behavior:auto}
 .people-tab.active{background:#e9e1ed;border-color:#b9a2c7;color:#59416b}
 .people-panel{display:none}.people-panel.active{display:block;animation:pageIn .2s ease}
 .profile-photo-wrap{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
-.profile-photo{width:min(100%,340px);aspect-ratio:2/3;object-fit:cover;object-position:center 28%;display:block}
+.profile-photo{width:min(100%,280px);aspect-ratio:2/3;object-fit:cover;object-position:center 28%;display:block}
 .profile-mark{font-size:clamp(36px,5vw,64px)}
-@media(max-width:760px){.page{min-height:calc(100vh - 130px)}.navlinks{gap:8px 16px}.nav-button{font-size:10px}.people-switch{flex-wrap:wrap}.profile-photo{width:min(100%,280px)}}
+@media(max-width:760px){.page{min-height:calc(100vh - 130px)}.navlinks{gap:8px 16px}.nav-button{font-size:10px}.people-switch{flex-wrap:wrap}.profile-photo{width:min(100%,240px)}}
 
+
+.alumni-photo-placeholder{object-fit:cover;border:0}.alumni-card{display:grid;grid-template-columns:1fr 42%;gap:18px;align-items:center}.alumni-card .project-thumb{width:100%;border-radius:8px;object-fit:contain}.alumni-card .student{grid-column:1/-1}.alumni-card h3{font-size:clamp(22px,2.2vw,30px)}.alumni-project-link{color:inherit;text-decoration:underline;text-underline-offset:3px}.project-media img,.project-media video{width:100%;display:block;border-radius:8px;margin:12px 0 22px}.project-media h3{font-size:18px;margin-top:24px}.project-media a{color:inherit}.project-dialog{width:min(850px,calc(100% - 32px))}@media(max-width:760px){.alumni-card{grid-template-columns:1fr}.alumni-card .student{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -158,10 +160,10 @@ html{scroll-behavior:auto}
 <div class="cv-item"><strong>Keio University Graduate School of Media Design</strong><p>PhD in Media Design · Tokyo, Japan</p></div>
 </div></div>
 <div class="cv-grid"><h3>Educational Experience</h3><div>
-<div class="cv-item"><strong>University of Information and Management for Innovation</strong><p>Professor (Full-time), Department of ICT, Design Track · Tokyo, Japan</p><p>Design Prototyping / Introduction to Design / Introduction to Interaction Design / Design for Experience / Seminar of Practice / Fundamental Project</p></div>
-<div class="cv-item"><strong>Myongji University</strong><p>Assistant Professor (Full-time), Future Convergence College, Department of Multidisciplinary Design · Seoul, South Korea</p><p>Design Concept / Layout Design / Typography / Color Design / Graduation Project / Design for Experience / Public Service Design / Sociocultural Design</p></div>
-<div class="cv-item"><strong>Seoul National University of Science and Technology</strong><p>Part-time Lecturer, Design Technology Convergence · Sketch &amp; Color · Seoul, South Korea</p></div>
-<div class="cv-item"><strong>Chosun University</strong><p>Part-time Lecturer, Department of Visual Communication Design · Advertising Design · Gwangju, South Korea</p></div>
+<div class="cv-item"><strong>University of Information and Management for Innovation, Tokyo, Japan</strong><p>Professor (Full-time), Department of ICT, Design Track</p><p>Design Prototyping / Introduction to Design / Introduction to Interaction Design / Design for Experience / Seminar of Practice / Fundamental Project</p></div>
+<div class="cv-item"><strong>Myongji University, Seoul, South Korea</strong><p>Assistant Professor (Full-time), Future Convergence College, Department of Multidisciplinary Design</p><p>Design Concept / Layout Design / Typography / Color Design / Graduation Project / Design for Experience / Public Service Design / Sociocultural Design</p></div>
+<div class="cv-item"><strong>Seoul National University of Science and Technology, Seoul, South Korea</strong><p>Part-time Lecturer, Design Technology Convergence · Sketch &amp; Color</p></div>
+<div class="cv-item"><strong>Chosun University, Gwangju, South Korea</strong><p>Part-time Lecturer, Department of Visual Communication Design · Advertising Design</p></div>
 </div></div>
 <div class="cv-grid"><h3>Professional Experience</h3><div>
 <div class="cv-item"><strong>E-Land Group</strong><p>Fashion Visual Merchandising Designer (VMD)</p><p>Brand window display design for Roam and Montini.</p></div>
@@ -169,7 +171,7 @@ html{scroll-behavior:auto}
 </div></div>
 <div class="cv-grid"><h3>Research Achievements</h3><div>
 <div class="cv-item"><strong>Thesis</strong><p>– A Study of the Change of Perception and Attitude to Death and Well-dying, with a Contribution from Participatory Design <strong>MA Thesis, Royal College of Art</strong></p><p>– Creative Services Using Gas Chromatography in Relation to Olfactory Experience, Remembrance and Memory <strong>MSc Thesis, Imperial College London</strong></p><p>– Be.side: Maintaining Continuing Bonds in Bereavement through the Multi-Modal Design <strong>PhD Thesis, Keio University</strong></p></div>
-<div class="cv-item"><strong>Conference Papers</strong><p>– CH Lee, D Lockton, and Jieun Kim. “Exploring Cognitive Playfulness Through Zero Interactions.” <em>DIS 2018</em>.</p><p>– Jieun Kim. “Exploring a Service in Relation to Scent and Memories for Preparing End of Life.” <em>CHI 2020 Workshop: HCI at End of Life &amp; Beyond</em>.</p><p>– Jieun Kim, M Shibasaki, Y Kamiyama, T Saito, and K Minamizawa. “Exploring a New Way of Relationship between the Bereaved and the Deceased by Haptic Experience through Heartbeat.” <em>AsiaHaptics 2022</em>.</p><p>– Jieun Kim, D Uriu, G Barbareschi, Y Kamiyama, and K Minamizawa. “Maintaining Continuing Bonds in Bereavement: A Participatory Design Process of Be.side.” <em>CHI 2024</em>.</p></div>
+<div class="cv-item"><strong>Conference Papers &amp; Presentations</strong><p>– CH Lee, D Lockton, and Jieun Kim. “Exploring Cognitive Playfulness Through Zero Interactions.” <em>DIS 2018</em>. (Conference Paper &amp; Poster Presentation; presented by Jieun Kim at The Hong Kong Polytechnic University, Hong Kong)</p><p>– Jieun Kim. “Exploring a Service in Relation to Scent and Memories for Preparing End of Life.” <em>CHI 2020 Workshop: HCI at End of Life &amp; Beyond</em>.</p><p>– Jieun Kim, M Shibasaki, Y Kamiyama, T Saito, and K Minamizawa. “Exploring a New Way of Relationship between the Bereaved and the Deceased by Haptic Experience through Heartbeat.” <em>AsiaHaptics 2022</em>. (Demo Presentation; presented by Jieun Kim at The University of Tokyo, Japan)</p><p>– Jieun Kim, D Uriu, G Barbareschi, Y Kamiyama, and K Minamizawa. “Maintaining Continuing Bonds in Bereavement: A Participatory Design Process of Be.side.” <em>CHI 2024</em>.</p><p>– Jieun Kim. “Experiencing Presence through Absence: Exploring Continuing Bonds through Sensory Memory and Embodied Interaction.” <em>ICES 2026</em>. (Oral Presentation at Yonsei University, Seoul, South Korea)</p></div>
 <div class="cv-item"><strong>Academic Journals</strong><p>– Jieun Kim and JS Roe. “A Study on Convergence Cases in Healthcare Mobility Design: Focusing on Emergency Medical Transportation.” <em>Journal of the Korean Society of Science &amp; Art Convergence, 2021</em>.</p><p>– Jieun Kim. “A Study on Sensory Memory and Intangible Mourning Experiences in Korean Bereavement Culture: Focusing on Continuing Bonds Beyond Personal Belongings.” <em>Basic Formative Studies, 2026</em>.</p></div>
 </div></div>
 <div class="cv-grid"><h3>Exhibitions</h3><div>
@@ -184,13 +186,16 @@ html{scroll-behavior:auto}
 <div class="cv-item"><strong>Education Award, Myongji University</strong><p>2022.02.09</p></div>
 <div class="cv-item"><strong>ACM DIS 2018 Best Provocation Award (only top 2% received)</strong><p>2018.06.09</p></div>
 <div class="cv-item"><strong>LOTTE Environmental Design Award (Third awarded)</strong><p>2006.02.17</p></div>
+<div class="cv-item"><strong>University Bursaries Examination, New Zealand</strong><p>8th nationwide in Design / 11th nationwide in Painting</p><p>2004 (2003 examination results)</p></div>
 <div class="cv-item"><strong>Top Honor in Design, Burnside High School, Christchurch, New Zealand</strong><p>2003.12.30</p></div>
 </div></div>
 <div class="cv-grid"><h3>Industry–Academia Collaboration</h3><div>
+<div class="cv-item"><strong>2040 Seoul-Based Mobility Solution Design Research</strong><p>Research participation in collaboration with Prof. JS Roe (Kookmin University, South Korea) and PriestmanGoode, UK.</p><p>2026</p></div>
 <div class="cv-item"><strong>Hyundai Motor / Genesis Future Design Team</strong><p>UX advisory and special lecture for Kookmin University industry–academia project · 2025, Spring semester</p></div>
 <div class="cv-item"><strong>Intergram Rebranding</strong><p>Industry–academia collaboration project; industry evaluation and award for outstanding work · 2022, Fall semester</p></div>
 <div class="cv-item"><strong>HS Ad CX Design Project</strong><p>Project operation, industry presentation by outstanding students, and internship connection · 2022, Spring semester</p></div>
 </div></div>
+<div class="cv-grid"><h3>International Workshops &amp; Symposia</h3><div><div class="cv-item"><strong>Mediated Social Touch: Interdisciplinary Exploration of Digital Touch to Connect Humans</strong><p>German–Japan International Workshop &amp; Symposium · Participant &amp; Short Talk Presenter</p><p>Organized by Keio University, German Institute for Japanese Studies (DIJ), and RWTH Aachen University.</p><p>Supported by JSPS and the German Research Foundation (DFG).</p><p>Workshop · Hakone, Japan · October 15–17, 2023</p><p>International Symposium · Tokyo, Japan · October 18, 2023</p><p><a href="media/mediated-social-touch-program.pdf" target="_blank" rel="noopener">View Program (PDF)</a></p></div></div></div>
 
 
 
@@ -209,12 +214,12 @@ html{scroll-behavior:auto}
 <div class="person">Kenshi Matsuura</div>
 </div><h3 class="people-subheading">Alumni</h3><div class="alumni-people-list">
 <div class="alumni-person">
-  <div class="alumni-photo-placeholder" aria-label="Photo placeholder for Seungyun Lee">PHOTO</div>
-  <div class="alumni-person-info"><strong>Seungyun Lee</strong><small>2027 Graduate</small><p>Mapore: An AI-Assisted Service for Everyday Motivation and Well-being</p></div>
+  <img class="alumni-photo-placeholder" src="images/seungyun-lee.png" alt="Seungyun Lee">
+  <div class="alumni-person-info"><strong>Seungyun Lee</strong><small>2027 Graduate</small><p><a class="alumni-project-link" href="#research" data-open-project="maforet">Maforêt: An AI-Assisted Service for Everyday Motivation and Well-being</a></p></div>
 </div>
 <div class="alumni-person">
-  <div class="alumni-photo-placeholder" aria-label="Photo placeholder for Koki Ono">PHOTO</div>
-  <div class="alumni-person-info"><strong>Koki Ono</strong><small>2026 Graduate</small><p>PokaPoka: A Praise-Based Game to Foster Self-Esteem in Japanese Children</p></div>
+  <img class="alumni-photo-placeholder" src="images/koki-ono.png" alt="Koki Ono">
+  <div class="alumni-person-info"><strong>Koki Ono</strong><small>2026 Graduate</small><p><a class="alumni-project-link" href="#research" data-open-project="pokapoka">PokaPoka: A Praise-Based Game to Foster Self-Esteem in Japanese Children</a></p></div>
 </div>
 </div></div>
 </div>
@@ -237,24 +242,26 @@ html{scroll-behavior:auto}
 </div>
 <h3 class="projects-heading">Alumni Projects</h3>
 <div class="project-grid">
-<article class="project-card" tabindex="0" role="button" aria-haspopup="dialog"><div><div class="project-meta">AI-Assisted Service Design · Emotional Well-being</div><h3>Mapore: An AI-Assisted Service for Everyday Motivation and Well-being</h3><p>A service designed to support people experiencing low motivation through daily encouragement, small activity-based missions, and emotional check-ins. By analysing users’ emotional records, the service provides personalised suggestions, ranging from everyday activities such as walking to external support resources and well-being programmes.</p></div><div class="student">Seungyun Lee · 2027 Graduate</div></article>
-<article class="project-card" tabindex="0" role="button" aria-haspopup="dialog"><div><div class="project-meta">Game Design · Children · Self-esteem</div><h3>PokaPoka: A Praise-Based Game to Foster Self-Esteem in Japanese Children</h3><p>Inspired by research into how children may receive more correction than praise in their everyday upbringing, PokaPoka explores how positive reinforcement through play can help nurture self-esteem. Children complete game missions and receive encouraging feedback; each compliment is marked with a stamp in a personal praise notebook, creating a tangible record of recognition, strengths, and achievements.</p></div><div class="student">Koki Ono · 2026 Graduate</div></article>
+<article class="project-card alumni-card" data-project="maforet" tabindex="0" role="button" aria-haspopup="dialog"><div><div class="project-meta">AI-Assisted Service Design · Emotional Well-being</div><h3>Maforêt: An AI-Assisted Service for Everyday Motivation and Well-being</h3><p>A service designed to support people experiencing low motivation through daily encouragement, small activity-based missions, and emotional check-ins. By analysing users’ emotional records, the service provides personalised suggestions, ranging from everyday activities such as walking to external support resources and well-being programmes.</p></div><img class="project-thumb" src="images/maforet.png" alt="Maforêt project"><div class="student">Seungyun Lee · 2027 Graduate</div></article>
+<article class="project-card alumni-card" data-project="pokapoka" tabindex="0" role="button" aria-haspopup="dialog"><div><div class="project-meta">Game Design · Children · Self-esteem</div><h3>PokaPoka: A Praise-Based Game to Foster Self-Esteem in Japanese Children</h3><p>Inspired by research into how children may receive more correction than praise in their everyday upbringing, PokaPoka explores how positive reinforcement through play can help nurture self-esteem. Children complete game missions and receive encouraging feedback; each compliment is marked with a stamp in a personal praise notebook, creating a tangible record of recognition, strengths, and achievements.</p></div><img class="project-thumb" src="images/pokapoka.png" alt="PokaPoka project"><div class="student">Koki Ono · 2026 Graduate</div></article>
 </div>
 </section></main>
 
 <main class="page" id="page-publications" data-page-panel="publications"><section id="publications">
 <div class="section-head"><div class="eyebrow">04 / Publications</div><div><h2>Selected research<br>&amp; outputs.</h2><p class="lead">Conference papers and academic journal publications.</p></div></div>
-<div class="pub-type">Conference Papers</div>
-<div class="pub">– CH Lee*, D Lockton, Jieun Kim. Exploring Cognitive Playfulness Through Zero Interactions.<span class="meta">DIS 2018 · <a href="https://doi.org/10.1145/3197391.3205413" target="_blank" rel="noopener">Read paper / DOI</a></span></div>
-<div class="pub">– Jieun Kim. Exploring a Service in Relation to Scent and Memories for Preparing End of Life.<span class="meta">CHI 2020 Workshop: HCI at End of Life &amp; Beyond · ISBN 978-1-86135-524-9</span></div>
-<div class="pub">– Jieun Kim*, M Shibasaki, Y Kamiyama, T Saito, K Minamizawa. Exploring a New Way of Relationship between the Bereaved and the Deceased by Haptic Experience through Heartbeat.<span class="meta">AsiaHaptics 2022</span></div>
+<div class="pub-type">Conference Papers &amp; Presentations</div>
+
+<div class="pub">– CH Lee*, D Lockton, Jieun Kim. Exploring Cognitive Playfulness Through Zero Interactions.<span class="meta">DIS 2018 · Conference Paper &amp; Poster Presentation; presented by Jieun Kim at The Hong Kong Polytechnic University, Hong Kong · <a href="https://doi.org/10.1145/3197391.3205413" target="_blank" rel="noopener">Read paper / DOI</a></span></div>
+<div class="pub">– Jieun Kim. Exploring a Service in Relation to Scent and Memories for Preparing End of Life.<span class="meta">CHI 2020 Workshop: HCI at End of Life &amp; Beyond · <a href="media/end-of-life-collection.pdf" target="_blank" rel="noopener">ISBN 978-1-86135-524-9</a></span></div>
+<div class="pub">– Jieun Kim*, M Shibasaki, Y Kamiyama, T Saito, K Minamizawa. Exploring a New Way of Relationship between the Bereaved and the Deceased by Haptic Experience through Heartbeat.<span class="meta">AsiaHaptics 2022 · Demo Presentation; presented by Jieun Kim at The University of Tokyo, Japan</span></div>
 <div class="pub">– Jieun Kim*, D Uriu, G Barbareschi, Y Kamiyama, K Minamizawa. Maintaining Continuing Bonds in Bereavement: A Participatory Design Process of Be.side.<span class="meta">CHI 2024 · Scopus Indexed, EID: 2-s2.0-85194843482 · ISBN 979-8-4007-0330-0/24/05 · <a href="https://doi.org/10.1145/3613904.3642386" target="_blank" rel="noopener">Read paper / DOI</a></span></div>
+<div class="pub">– Jieun Kim. Experiencing Presence through Absence: Exploring Continuing Bonds through Sensory Memory and Embodied Interaction.<span class="meta">ICES 2026 · Oral Presentation at Yonsei University, Seoul, South Korea</span></div>
 <div class="pub-type">Academic Journals</div>
 <div class="pub">– Jieun Kim and JS Roe. A Study on Convergence Cases in Healthcare Mobility Design: Focusing on Emergency Medical Transportation.<span class="meta">Journal of the Korean Society of Science &amp; Art Convergence · 2021 · Vol. 39, No. 1 · KCI Indexed · <a href="http://www.riss.kr/link?id=A107261779" target="_blank" rel="noopener">Read article</a></span></div>
-<div class="pub">– Jieun Kim. A Study on Sensory Memory and Intangible Mourning Experiences in Korean Bereavement Culture: Focusing on Continuing Bonds Beyond Personal Belongings.<span class="meta">Basic Formative Studies · 2026 · Vol. 27, No. 5 · KCI Indexed · <a href="https://doi.org/10.47294" target="_blank" rel="noopener">Read article</a></span></div>
+<div class="pub">– Jieun Kim. A Study on Sensory Memory and Intangible Mourning Experiences in Korean Bereavement Culture: Focusing on Continuing Bonds Beyond Personal Belongings.<span class="meta">Basic Formative Studies · 2026 · Vol. 27, No. 5 · KCI Indexed · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003401029" target="_blank" rel="noopener">Read article</a></span></div>
 </section></main>
 <main class="page" id="page-contact" data-page-panel="contact"><section id="contact">
-<div class="section-head"><div class="eyebrow">05 / Contact</div><div><h2>Make room for<br><em>everyone.</em></h2><p class="lead">IID Lab — Innovative Inclusive Design Lab</p><p>University of Information and Management for Innovation<br>Tokyo, Japan</p></div></div>
+<div class="section-head"><div class="eyebrow">05 / Contact</div><div><h2>Make room for<br><em>everyone.</em></h2><p class="lead">IID Lab — Innovative Inclusive Design Lab</p><p>University of Information and Management for Innovation<br>Tokyo, Japan</p><p><a href="mailto:jieun.kim@i-u.ac.jp">jieun.kim@i-u.ac.jp</a></p></div></div>
 </section></main>
 <footer><span>© IID Lab — Innovative Inclusive Design</span><span>Empathy · Love · Innovation</span></footer>
 </div>
@@ -263,7 +270,7 @@ html{scroll-behavior:auto}
   <div class="dialog-meta" id="project-dialog-meta"></div>
   <h2 id="project-dialog-title"></h2>
   <p id="project-dialog-description"></p>
-  <div class="dialog-footer" id="project-dialog-footer"></div>
+  <div class="project-media" id="project-media"></div><div class="dialog-footer" id="project-dialog-footer"></div>
   <button type="button" id="project-dialog-close">Close</button>
 </dialog>
 <script>
@@ -306,6 +313,8 @@ html{scroll-behavior:auto}
     title.textContent = heading.textContent;
     description.textContent = body.textContent;
     footer.textContent = attribution ? attribution.textContent : '';
+    const media = document.getElementById('project-media');
+    media.innerHTML = card.dataset.project === 'pokapoka' ? '<img src="images/pokapoka.png" alt="PokaPoka board game"><h3>User Study</h3><img src="images/pokapoka-study.png" alt="User study"><h3>Senior Thesis</h3><a href="media/pokapoka-thesis.pdf" target="_blank" rel="noopener">View Thesis (PDF)</a>' : card.dataset.project === 'maforet' ? '<img src="images/maforet.png" alt="Maforêt app"><h3>Project Video</h3><video controls playsinline preload="none" poster="images/maforet.png"><source src="media/maforet.mp4" type="video/mp4"></video>' : '';
     dialog.showModal();
   }
   document.querySelectorAll('.project-card').forEach(card => {
@@ -320,6 +329,8 @@ html{scroll-behavior:auto}
       }
     });
   });
+  document.querySelectorAll('[data-open-project]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();openCard(document.querySelector('[data-project="'+link.dataset.openProject+'"]'));lastTrigger=link;}));
+  dialog.addEventListener('close',()=>{document.querySelectorAll('#project-media video').forEach(v=>v.pause());});
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     if(event.target === dialog) dialog.close();
